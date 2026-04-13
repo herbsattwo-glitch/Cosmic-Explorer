@@ -1,0 +1,13 @@
+{
+  "name": "football-betting-assistant",
+  "version": "2.0.0",
+  "description": "AI-Powered Football Betting Assistant with Secure API Proxy",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "node-fetch": "2.6.9"
+  }
+}
