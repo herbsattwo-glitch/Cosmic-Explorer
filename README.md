@@ -52,3 +52,4 @@ Your app is a secure, Vercel‑only football betting assistant that combines mul
 
 
 Test commit to verify author identity.
+done
