@@ -3,76 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neon Betting Assistant | Safe Zone Analytics</title>
+    <title>SafeZone | Football Predictions</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="bg-orb orb-1"></div>
-    <div class="bg-orb orb-2"></div>
 
-    <div class="dashboard">
+    <div class="container">
         <header>
-            <div>
-                <h1 class="neon-text-blue">SafeZone<span class="neon-text-purple">AI</span></h1>
-                <p class="subtitle">Algorithmic Ticket Builder</p>
-            </div>
-            <div class="header-controls">
-                <button id="wc-toggle" class="glass-btn">🏆 World Cup Mode</button>
-                <div class="api-health">
-                    <span class="indicator online"></span> Systems Live
-                </div>
-            </div>
+            <div class="logo">SAFE<span>ZONE</span></div>
+            <p class="tagline">Algorithmic Edge & Live Odds API</p>
+            
+            <button id="wc-toggle" class="glass-btn wc-btn">🏆 World Cup Mode</button>
         </header>
 
-        <main class="grid-container">
-            <aside class="glass-panel controls-panel">
-                <h2>Generate Scenario</h2>
-                <div class="scenario-buttons">
-                    <button onclick="app.generateTicket('safe')" class="neon-btn blue">Safe Wins</button>
-                    <button onclick="app.generateTicket('btts')" class="neon-btn green">BTTS</button>
-                    <button onclick="app.generateTicket('draws')" class="neon-btn purple">Draws</button>
-                    <button onclick="app.generateTicket('mixed')" class="neon-btn orange">Mixed Ticket</button>
+        <main>
+            <section class="controls">
+                <h2>Select Your Strategy</h2>
+                <div class="btn-group">
+                    <button class="strat-btn" onclick="app.generateTicket('safe')">🛡️ Safe Wins</button>
+                    <button class="strat-btn" onclick="app.stratify('btts')">⚽ BTTS</button>
+                    <button class="strat-btn" onclick="app.generateTicket('draws')">🤝 Value Draws</button>
+                    <button class="strat-btn" onclick="app.generateTicket('mixed')">🎲 Mixed Bag</button>
                 </div>
+            </section>
 
-                <div class="export-section">
-                    <h3>Export Ticket</h3>
-                    <div class="export-grid">
-                        <button class="glass-btn small" onclick="alert('Copied to clipboard!')">📋 Copy Slip</button>
-                        <button class="glass-btn small" onclick="alert('Opening WhatsApp...')">💬 WhatsApp</button>
-                        <button class="glass-btn small" onclick="alert('Generating QR...')">📱 QR Code</button>
-                    </div>
-                </div>
-            </aside>
-
-            <section class="glass-panel ticket-view">
-                <div class="ticket-header">
-                    <div class="ticket-info">
-                        <h2 id="ticket-title">Awaiting Scenario...</h2>
-                        <p id="game-count">0 / 15 Games</p>
-                    </div>
-                    <div class="confidence-meter">
-                        <svg class="circular-chart" viewBox="0 0 36 36">
-                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                            <path id="confidence-ring" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                            <text id="confidence-text" x="18" y="20.35" class="percentage">0%</text>
-                        </svg>
-                    </div>
-                </div>
-                
-                <div class="safe-zone-status" id="safe-zone-alert">
-                    Status: <span class="status-text warning">Volatility High. Remove risky games.</span>
-                </div>
-
-                <div id="ticket-list" class="match-list">
-                    <div class="empty-state">
-                        <div class="pulse-loader"></div>
-                        <p>Select a scenario to fetch data and generate 15 picks.</p>
-                    </div>
+            <section id="ticket-container" class="ticket-container">
+                <div class="empty-state">
+                    <p>Select a strategy to generate your live ticket.</p>
                 </div>
             </section>
         </main>
+
+        <aside class="sidebar">
+            <div class="confidence-meter">
+                <canvas id="confidenceChart"></canvas>
+                <div class="meter-text">
+                    <span id="confidence-pct">0%</span>
+                    <p>SafeZone Confidence</p>
+                </div>
+            </div>
+            
+            <div class="stats-card">
+                <h3>Ticket Overview</h3>
+                <p>Total Odds: <span id="total-odds">1.00</span></p>
+                <p>Matches: <span id="match-count">0</span></p>
+                <button class="export-btn" onclick="app.exportTicket()">📥 Export Slip</button>
+            </div>
+        </aside>
     </div>
+
     <script src="app.js"></script>
 </body>
 </html>
