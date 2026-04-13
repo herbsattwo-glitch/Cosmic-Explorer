@@ -1,5 +1,3 @@
-const fetch = require('node-fetch');
-
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
@@ -14,78 +12,78 @@ export default async function handler(req, res) {
     services: {}
   };
 
-  // Check Football Data API
+  // ── Football Data API ──
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timer = setTimeout(() => controller.abort(), 8000);
 
-    const fdResponse = await fetch('https://api.football-data.org/v4/competitions', {
-      headers: { 'X-Auth-Token': process.env.FOOTBALL_DATA_KEY },
-      signal: controller.signal
-    });
-
-    clearTimeout(timeout);
+    const response = await fetch(
+      'https://api.football-data.org/v4/competitions',
+      {
+        headers: { 'X-Auth-Token': process.env.FOOTBALL_DATA_KEY },
+        signal: controller.signal
+      }
+    );
+    clearTimeout(timer);
 
     results.services.footballData = {
-      status: fdResponse.ok ? 'online' : 'error',
-      statusCode: fdResponse.status,
-      name: 'Football Data API'
+      name:       'Football Data API',
+      status:     response.ok ? 'online' : 'error',
+      statusCode: response.status
     };
   } catch (e) {
     results.services.footballData = {
+      name:   'Football Data API',
       status: 'offline',
-      error: e.message,
-      name: 'Football Data API'
+      error:  e.message
     };
   }
 
-  // Check Odds API
+  // ── Odds API ──
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timer = setTimeout(() => controller.abort(), 8000);
 
-    const oddsResponse = await fetch(
+    const response = await fetch(
       `https://api.the-odds-api.com/v4/sports?apiKey=${process.env.ODDS_API_KEY}`,
       { signal: controller.signal }
     );
-
-    clearTimeout(timeout);
+    clearTimeout(timer);
 
     results.services.oddsApi = {
-      status: oddsResponse.ok ? 'online' : 'error',
-      statusCode: oddsResponse.status,
-      name: 'The Odds API'
+      name:       'The Odds API',
+      status:     response.ok ? 'online' : 'error',
+      statusCode: response.status
     };
   } catch (e) {
     results.services.oddsApi = {
+      name:   'The Odds API',
       status: 'offline',
-      error: e.message,
-      name: 'The Odds API'
+      error:  e.message
     };
   }
 
-  // Check Sportmonks API
+  // ── Sportmonks API ──
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timer = setTimeout(() => controller.abort(), 8000);
 
-    const smResponse = await fetch(
+    const response = await fetch(
       `https://api.sportmonks.com/v3/football/leagues?api_token=${process.env.SPORTMONKS_KEY}`,
       { signal: controller.signal }
     );
-
-    clearTimeout(timeout);
+    clearTimeout(timer);
 
     results.services.sportmonks = {
-      status: smResponse.ok ? 'online' : 'error',
-      statusCode: smResponse.status,
-      name: 'Sportmonks API'
+      name:       'Sportmonks API',
+      status:     response.ok ? 'online' : 'error',
+      statusCode: response.status
     };
   } catch (e) {
     results.services.sportmonks = {
+      name:   'Sportmonks API',
       status: 'offline',
-      error: e.message,
-      name: 'Sportmonks API'
+      error:  e.message
     };
   }
 

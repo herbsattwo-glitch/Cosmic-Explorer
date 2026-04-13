@@ -1,5 +1,3 @@
-const fetch = require('node-fetch');
-
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
@@ -10,44 +8,47 @@ export default async function handler(req, res) {
   }
 
   const {
-    sport = 'soccer_epl',
-    regions = 'eu,uk',
-    markets = 'h2h,totals',
+    sport      = 'soccer_epl',
+    regions    = 'eu,uk',
+    markets    = 'h2h,totals',
     oddsFormat = 'decimal'
   } = req.query;
 
   try {
-    const url = `https://api.the-odds-api.com/v4/sports/${sport}/odds/?apiKey=${process.env.ODDS_API_KEY}&regions=${regions}&markets=${markets}&oddsFormat=${oddsFormat}`;
+    const url =
+      `https://api.the-odds-api.com/v4/sports/${sport}/odds/` +
+      `?apiKey=${process.env.ODDS_API_KEY}` +
+      `&regions=${regions}` +
+      `&markets=${markets}` +
+      `&oddsFormat=${oddsFormat}`;
 
-    console.log('[Odds API] Fetching:', sport);
+    console.log('[OddsAPI] GET sport:', sport);
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    const timer = setTimeout(() => controller.abort(), 15000);
 
     const response = await fetch(url, { signal: controller.signal });
-
-    clearTimeout(timeout);
+    clearTimeout(timer);
 
     if (!response.ok) {
-      const errorText = await response.text();
-      console.error('[Odds API] Error:', response.status, errorText);
+      const text = await response.text();
       return res.status(response.status).json({
-        error: `Odds API error: ${response.status}`,
-        details: errorText
+        error:   `Odds API error ${response.status}`,
+        details: text
       });
     }
 
     const data = await response.json();
 
-    const remaining = response.headers.get('x-requests-remaining');
-    const used = response.headers.get('x-requests-used');
-
     return res.status(200).json({
       data,
-      quota: { remaining, used }
+      quota: {
+        remaining: response.headers.get('x-requests-remaining'),
+        used:      response.headers.get('x-requests-used')
+      }
     });
-  } catch (error) {
-    console.error('[Odds API] Exception:', error.message);
-    return res.status(500).json({ error: error.message });
+  } catch (err) {
+    console.error('[OddsAPI] Error:', err.message);
+    return res.status(500).json({ error: err.message });
   }
 }
