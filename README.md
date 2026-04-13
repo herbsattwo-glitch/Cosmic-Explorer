@@ -49,3 +49,6 @@ A secure, visually stunning, and profit‑focused football betting assistant des
 
 ## 🚀 In Short
 Your app is a secure, Vercel‑only football betting assistant that combines multiple APIs, generates smart tickets with confidence scoring, exports them in multiple formats, tracks profitability, adapts over time, and delivers it all through a futuristic neon UI with perfect alignment and an API health dashboard.
+
+
+Test commit to verify author identity.
