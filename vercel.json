@@ -1,22 +1,14 @@
 {
   "version": 2,
-  "builds": [
-    {
-      "src": "api/**/*.js",
-      "use": "@vercel/node"
-    },
-    {
-      "src": "public/**",
-      "use": "@vercel/static"
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "functions": {
+    "api/*.js": {
+      "runtime": "@vercel/node@3.0.0"
     }
-  ],
-  "routes": [
-    { "src": "/api/(.*)", "dest": "/api/$1" },
-    { "src": "/(.*)", "dest": "/public/$1" }
-  ],
-  "env": {
-    "FOOTBALL_DATA_KEY": "98970958ed014b9ab375230299002e20",
-    "ODDS_API_KEY": "952923f90837288754aa8d3af5b31d22",
-    "SPORTMONKS_KEY": "G90h90mx0rVSMSPeMcxTGej6zTRb04HchKCiPupYRnn1uyurMaz9rFDgm5NE"
-  }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/(.*)", "destination": "/$1" }
+  ]
 }

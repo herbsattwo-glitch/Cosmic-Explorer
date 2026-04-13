@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:;">
   <title>⚽ BetGenius AI - Football Betting Assistant</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-  <!-- Security Block Screen -->
+
+  <!-- ===== SECURITY BLOCK ===== -->
   <div id="security-block" class="security-block hidden">
     <div class="security-content">
       <div class="lock-icon">🔒</div>
@@ -20,7 +23,7 @@
     </div>
   </div>
 
-  <!-- Loading Screen -->
+  <!-- ===== LOADING SCREEN ===== -->
   <div id="loading-screen" class="loading-screen">
     <div class="loader-content">
       <div class="football-spinner">
@@ -35,90 +38,102 @@
     </div>
   </div>
 
-  <!-- Particle Canvas -->
-  <canvas id="particles-canvas"></canvas>
+  <!-- ===== PARTICLE CANVAS ===== -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
 
-  <!-- Main App -->
+  <!-- ===== MAIN APP ===== -->
   <div id="app" class="app hidden">
-    <!-- Header -->
-    <header class="header">
+
+    <!-- HEADER -->
+    <header class="header" role="banner">
       <div class="header-inner">
+
+        <!-- Logo -->
         <div class="logo-section">
-          <span class="logo-icon">⚽</span>
+          <span class="logo-icon" aria-hidden="true">⚽</span>
           <div class="logo-text">
             <h1>BetGenius<span class="ai-tag">AI</span></h1>
             <p class="tagline">Intelligent Betting Assistant</p>
           </div>
         </div>
-        <nav class="nav-controls">
-          <button class="nav-btn active" data-tab="dashboard" title="Dashboard">
-            <span class="nav-icon">📊</span>
+
+        <!-- Navigation -->
+        <nav class="nav-controls" role="navigation" aria-label="Main navigation">
+          <button class="nav-btn active" data-tab="dashboard" aria-label="Dashboard" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">📊</span>
             <span class="nav-label">Dashboard</span>
           </button>
-          <button class="nav-btn" data-tab="tickets" title="Tickets">
-            <span class="nav-icon">🎫</span>
+          <button class="nav-btn" data-tab="tickets" aria-label="Tickets">
+            <span class="nav-icon" aria-hidden="true">🎫</span>
             <span class="nav-label">Tickets</span>
           </button>
-          <button class="nav-btn" data-tab="worldcup" title="World Cup">
-            <span class="nav-icon">🏆</span>
+          <button class="nav-btn" data-tab="worldcup" aria-label="World Cup">
+            <span class="nav-icon" aria-hidden="true">🏆</span>
             <span class="nav-label">World Cup</span>
           </button>
-          <button class="nav-btn" data-tab="analytics" title="Analytics">
-            <span class="nav-icon">📈</span>
+          <button class="nav-btn" data-tab="analytics" aria-label="Analytics">
+            <span class="nav-icon" aria-hidden="true">📈</span>
             <span class="nav-label">Analytics</span>
           </button>
-          <button class="nav-btn" data-tab="api-health" title="API Health">
-            <span class="nav-icon">🛡️</span>
+          <button class="nav-btn" data-tab="api-health" aria-label="API Health">
+            <span class="nav-icon" aria-hidden="true">🛡️</span>
             <span class="nav-label">API Health</span>
           </button>
+
+          <!-- Right controls -->
           <div class="nav-right">
-            <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
-              <span class="theme-icon">🌙</span>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark theme">
+              <span class="theme-icon" aria-hidden="true">🌙</span>
             </button>
-            <button class="refresh-btn" id="refresh-all" title="Refresh Data">
-              <span>🔄</span>
+            <button class="refresh-btn" id="refresh-all" aria-label="Refresh all data">
+              <span aria-hidden="true">🔄</span>
             </button>
           </div>
         </nav>
+
       </div>
     </header>
 
-    <!-- Tab Content -->
-    <main class="main-content">
-      <!-- Dashboard Tab -->
-      <section id="tab-dashboard" class="tab-panel active">
+    <!-- MAIN CONTENT -->
+    <main class="main-content" role="main">
+
+      <!-- ==============================
+           TAB 1: DASHBOARD
+           ============================== -->
+      <section id="tab-dashboard" class="tab-panel active" role="tabpanel" aria-label="Dashboard">
+
         <div class="section-header">
           <h2>📊 Live Dashboard</h2>
           <p>Real-time match data, odds, and predictions</p>
         </div>
 
         <!-- Quick Stats -->
-        <div class="quick-stats">
+        <div class="quick-stats" role="region" aria-label="Quick statistics">
           <div class="stat-card neon-card">
-            <div class="stat-icon">📅</div>
+            <div class="stat-icon" aria-hidden="true">📅</div>
             <div class="stat-info">
-              <span class="stat-value" id="stat-matches">--</span>
+              <span class="stat-value" id="stat-matches" aria-live="polite">--</span>
               <span class="stat-label">Today's Matches</span>
             </div>
           </div>
           <div class="stat-card neon-card">
-            <div class="stat-icon">🎯</div>
+            <div class="stat-icon" aria-hidden="true">🎯</div>
             <div class="stat-info">
-              <span class="stat-value" id="stat-tickets">--</span>
+              <span class="stat-value" id="stat-tickets" aria-live="polite">--</span>
               <span class="stat-label">Tickets Generated</span>
             </div>
           </div>
           <div class="stat-card neon-card">
-            <div class="stat-icon">📈</div>
+            <div class="stat-icon" aria-hidden="true">📈</div>
             <div class="stat-info">
-              <span class="stat-value" id="stat-accuracy">--</span>
+              <span class="stat-value" id="stat-accuracy" aria-live="polite">--</span>
               <span class="stat-label">Accuracy Rate</span>
             </div>
           </div>
           <div class="stat-card neon-card">
-            <div class="stat-icon">💰</div>
+            <div class="stat-icon" aria-hidden="true">💰</div>
             <div class="stat-info">
-              <span class="stat-value" id="stat-value">--</span>
+              <span class="stat-value" id="stat-value" aria-live="polite">--</span>
               <span class="stat-label">Value Bets Found</span>
             </div>
           </div>
@@ -129,7 +144,8 @@
           <div class="panel-header">
             <h3>⚡ Upcoming Matches</h3>
             <div class="panel-controls">
-              <select id="league-filter" class="styled-select">
+              <label for="league-filter" class="sr-only">Select League</label>
+              <select id="league-filter" name="league-filter" class="styled-select" aria-label="Filter by league">
                 <option value="all">All Leagues</option>
                 <option value="PL">Premier League</option>
                 <option value="PD">La Liga</option>
@@ -138,20 +154,26 @@
                 <option value="FL1">Ligue 1</option>
                 <option value="CL">Champions League</option>
               </select>
-              <button class="btn-small" id="fetch-matches">Fetch Matches</button>
+              <button class="btn-small" id="fetch-matches" aria-label="Fetch upcoming matches">
+                Fetch Matches
+              </button>
             </div>
           </div>
-          <div class="matches-grid" id="matches-container">
+          <div class="matches-grid" id="matches-container" aria-live="polite" aria-label="Matches list">
             <div class="empty-state">
-              <span class="empty-icon">⚽</span>
+              <span class="empty-icon" aria-hidden="true">⚽</span>
               <p>Click "Fetch Matches" to load upcoming fixtures</p>
             </div>
           </div>
         </div>
+
       </section>
 
-      <!-- Tickets Tab -->
-      <section id="tab-tickets" class="tab-panel">
+      <!-- ==============================
+           TAB 2: TICKETS
+           ============================== -->
+      <section id="tab-tickets" class="tab-panel" role="tabpanel" aria-label="Betting Tickets" hidden>
+
         <div class="section-header">
           <h2>🎫 Betting Tickets</h2>
           <p>AI-generated tickets with confidence scoring</p>
@@ -159,90 +181,121 @@
 
         <!-- Ticket Type Selector -->
         <div class="ticket-controls">
-          <div class="ticket-types">
-            <button class="ticket-type-btn active" data-type="safe-win">
-              <span class="type-icon">🛡️</span>
-              <span>Safe Wins</span>
-            </button>
-            <button class="ticket-type-btn" data-type="btts">
-              <span class="type-icon">⚽</span>
-              <span>BTTS</span>
-            </button>
-            <button class="ticket-type-btn" data-type="draws">
-              <span class="type-icon">🤝</span>
-              <span>Draws</span>
-            </button>
-            <button class="ticket-type-btn" data-type="mixed">
-              <span class="type-icon">🎲</span>
-              <span>Mixed</span>
-            </button>
-          </div>
+
+          <fieldset class="ticket-types-fieldset">
+            <legend class="fieldset-legend">Ticket Type</legend>
+            <div class="ticket-types" role="group" aria-label="Select ticket type">
+              <button class="ticket-type-btn active" data-type="safe-win" aria-pressed="true">
+                <span class="type-icon" aria-hidden="true">🛡️</span>
+                <span>Safe Wins</span>
+              </button>
+              <button class="ticket-type-btn" data-type="btts" aria-pressed="false">
+                <span class="type-icon" aria-hidden="true">⚽</span>
+                <span>BTTS</span>
+              </button>
+              <button class="ticket-type-btn" data-type="draws" aria-pressed="false">
+                <span class="type-icon" aria-hidden="true">🤝</span>
+                <span>Draws</span>
+              </button>
+              <button class="ticket-type-btn" data-type="mixed" aria-pressed="false">
+                <span class="type-icon" aria-hidden="true">🎲</span>
+                <span>Mixed</span>
+              </button>
+            </div>
+          </fieldset>
 
           <!-- Risk Profile -->
-          <div class="risk-profile">
-            <label>Risk Profile:</label>
-            <div class="risk-options">
-              <button class="risk-btn active" data-risk="conservative">🟢 Conservative</button>
-              <button class="risk-btn" data-risk="balanced">🟡 Balanced</button>
-              <button class="risk-btn" data-risk="aggressive">🔴 Aggressive</button>
+          <fieldset class="risk-fieldset">
+            <legend class="fieldset-legend">Risk Profile</legend>
+            <div class="risk-options" role="group" aria-label="Select risk profile">
+              <button class="risk-btn active" data-risk="conservative" aria-pressed="true">
+                <span aria-hidden="true">🟢</span> Conservative
+              </button>
+              <button class="risk-btn" data-risk="balanced" aria-pressed="false">
+                <span aria-hidden="true">🟡</span> Balanced
+              </button>
+              <button class="risk-btn" data-risk="aggressive" aria-pressed="false">
+                <span aria-hidden="true">🔴</span> Aggressive
+              </button>
             </div>
-          </div>
+          </fieldset>
 
-          <button class="btn-primary generate-btn" id="generate-tickets">
-            <span class="btn-glow"></span>
+          <button class="btn-primary generate-btn" id="generate-tickets" aria-label="Generate betting tickets">
+            <span class="btn-glow" aria-hidden="true"></span>
             🎯 Generate Tickets
           </button>
+
         </div>
 
         <!-- Generated Tickets -->
-        <div class="tickets-container" id="tickets-container">
+        <div class="tickets-container" id="tickets-container" aria-live="polite" aria-label="Generated tickets">
           <div class="empty-state">
-            <span class="empty-icon">🎫</span>
+            <span class="empty-icon" aria-hidden="true">🎫</span>
             <p>Select a ticket type and click "Generate Tickets"</p>
           </div>
         </div>
 
         <!-- Slip Builder -->
-        <div class="slip-builder panel glass-panel hidden" id="slip-builder">
+        <div class="slip-builder panel glass-panel hidden" id="slip-builder" role="region" aria-label="Betting slip">
           <div class="panel-header">
             <h3>📋 Slip Builder</h3>
             <div class="slip-actions">
-              <button class="btn-export" id="export-clipboard" title="Copy to Clipboard">📋</button>
-              <button class="btn-export" id="export-whatsapp" title="Share via WhatsApp">💬</button>
-              <button class="btn-export" id="export-qr" title="Generate QR Code">📱</button>
+              <button class="btn-export" id="export-clipboard" aria-label="Copy slip to clipboard" title="Copy to Clipboard">
+                <span aria-hidden="true">📋</span>
+              </button>
+              <button class="btn-export" id="export-whatsapp" aria-label="Share slip via WhatsApp" title="Share via WhatsApp">
+                <span aria-hidden="true">💬</span>
+              </button>
+              <button class="btn-export" id="export-qr" aria-label="Generate QR code for slip" title="Generate QR Code">
+                <span aria-hidden="true">📱</span>
+              </button>
             </div>
           </div>
-          <div class="slip-content" id="slip-content"></div>
+          <div class="slip-content" id="slip-content" aria-live="polite"></div>
           <div class="slip-summary">
             <div class="slip-total">
               <span>Total Odds:</span>
-              <span class="total-odds" id="total-odds">--</span>
+              <span class="total-odds" id="total-odds" aria-live="polite">--</span>
             </div>
             <div class="slip-stake">
-              <label>Stake (€):</label>
-              <input type="number" id="stake-input" value="10" min="1" max="10000" class="styled-input">
+              <label for="stake-input">Stake (€):</label>
+              <input
+                type="number"
+                id="stake-input"
+                name="stake-input"
+                value="10"
+                min="1"
+                max="10000"
+                step="0.5"
+                class="styled-input"
+                aria-label="Stake amount in euros"
+              >
             </div>
             <div class="potential-win">
               <span>Potential Win:</span>
-              <span class="win-amount" id="potential-win">--</span>
+              <span class="win-amount" id="potential-win" aria-live="polite">--</span>
             </div>
           </div>
         </div>
 
         <!-- QR Modal -->
-        <div class="modal hidden" id="qr-modal">
+        <div class="modal hidden" id="qr-modal" role="dialog" aria-modal="true" aria-label="QR Code for betting slip">
           <div class="modal-content glass-panel">
-            <button class="modal-close" id="qr-close">✕</button>
+            <button class="modal-close" id="qr-close" aria-label="Close QR code dialog">✕</button>
             <h3>📱 Scan to View Ticket</h3>
-            <canvas id="qr-canvas"></canvas>
+            <canvas id="qr-canvas" aria-label="QR Code"></canvas>
           </div>
         </div>
+
       </section>
 
-      <!-- World Cup Tab -->
-      <section id="tab-worldcup" class="tab-panel">
+      <!-- ==============================
+           TAB 3: WORLD CUP
+           ============================== -->
+      <section id="tab-worldcup" class="tab-panel" role="tabpanel" aria-label="World Cup" hidden>
+
         <div class="worldcup-header">
-          <div class="trophy-container">
+          <div class="trophy-container" aria-hidden="true">
             <span class="trophy-icon">🏆</span>
             <div class="trophy-glow"></div>
           </div>
@@ -250,96 +303,114 @@
           <p>Tournament fixtures, standings, and predictions</p>
         </div>
 
-        <!-- World Cup Stage Filter -->
+        <!-- Stage Filters -->
         <div class="wc-controls">
-          <div class="stage-filters">
-            <button class="stage-btn active" data-stage="GROUP_STAGE">🏟️ Group Stage</button>
-            <button class="stage-btn" data-stage="LAST_16">⚔️ Round of 16</button>
-            <button class="stage-btn" data-stage="QUARTER_FINALS">🎯 Quarter Finals</button>
-            <button class="stage-btn" data-stage="SEMI_FINALS">🔥 Semi Finals</button>
-            <button class="stage-btn" data-stage="FINAL">🏆 Final</button>
-          </div>
-          <button class="btn-primary" id="fetch-wc-data">
-            <span class="btn-glow"></span>
+          <fieldset class="stage-fieldset">
+            <legend class="fieldset-legend">Tournament Stage</legend>
+            <div class="stage-filters" role="group" aria-label="Filter by tournament stage">
+              <button class="stage-btn active" data-stage="GROUP_STAGE" aria-pressed="true">
+                <span aria-hidden="true">🏟️</span> Group Stage
+              </button>
+              <button class="stage-btn" data-stage="LAST_16" aria-pressed="false">
+                <span aria-hidden="true">⚔️</span> Round of 16
+              </button>
+              <button class="stage-btn" data-stage="QUARTER_FINALS" aria-pressed="false">
+                <span aria-hidden="true">🎯</span> Quarter Finals
+              </button>
+              <button class="stage-btn" data-stage="SEMI_FINALS" aria-pressed="false">
+                <span aria-hidden="true">🔥</span> Semi Finals
+              </button>
+              <button class="stage-btn" data-stage="FINAL" aria-pressed="false">
+                <span aria-hidden="true">🏆</span> Final
+              </button>
+            </div>
+          </fieldset>
+          <button class="btn-primary" id="fetch-wc-data" aria-label="Load World Cup data">
+            <span class="btn-glow" aria-hidden="true"></span>
             🌍 Load World Cup Data
           </button>
         </div>
 
         <!-- World Cup Standings -->
-        <div class="wc-standings panel glass-panel" id="wc-standings">
+        <div class="wc-standings panel glass-panel" role="region" aria-label="World Cup standings">
           <div class="panel-header">
             <h3>📊 Standings</h3>
           </div>
-          <div class="standings-content" id="standings-content">
+          <div class="standings-content" id="standings-content" aria-live="polite">
             <div class="empty-state">
-              <span class="empty-icon">🌍</span>
+              <span class="empty-icon" aria-hidden="true">🌍</span>
               <p>Click "Load World Cup Data" to fetch tournament info</p>
             </div>
           </div>
         </div>
 
         <!-- World Cup Matches -->
-        <div class="wc-matches panel glass-panel" id="wc-matches">
+        <div class="wc-matches panel glass-panel" role="region" aria-label="World Cup fixtures">
           <div class="panel-header">
             <h3>⚽ World Cup Fixtures</h3>
           </div>
-          <div class="wc-matches-grid" id="wc-matches-container">
+          <div class="wc-matches-grid" id="wc-matches-container" aria-live="polite">
             <div class="empty-state">
-              <span class="empty-icon">🏆</span>
+              <span class="empty-icon" aria-hidden="true">🏆</span>
               <p>World Cup fixtures will appear here</p>
             </div>
           </div>
         </div>
+
       </section>
 
-      <!-- Analytics Tab -->
-      <section id="tab-analytics" class="tab-panel">
+      <!-- ==============================
+           TAB 4: ANALYTICS
+           ============================== -->
+      <section id="tab-analytics" class="tab-panel" role="tabpanel" aria-label="Analytics" hidden>
+
         <div class="section-header">
           <h2>📈 Analytics Dashboard</h2>
           <p>Performance tracking and adaptive learning insights</p>
         </div>
 
-        <!-- Analytics Cards -->
         <div class="analytics-grid">
-          <div class="analytics-card glass-panel">
+
+          <!-- Confidence Breakdown -->
+          <div class="analytics-card glass-panel" role="region" aria-label="Confidence breakdown chart">
             <h3>🎯 Confidence Breakdown</h3>
-            <div class="chart-container" id="confidence-chart">
+            <div class="chart-container" id="confidence-chart" aria-label="Weighted factor chart">
               <div class="chart-bars">
                 <div class="chart-bar-group">
-                  <label>Form</label>
-                  <div class="chart-bar-track">
+                  <label id="label-form">Form</label>
+                  <div class="chart-bar-track" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-labelledby="label-form">
                     <div class="chart-bar animate-bar" data-value="40" style="--bar-color: #00f5ff">
                       <span class="bar-value">40%</span>
                     </div>
                   </div>
                 </div>
                 <div class="chart-bar-group">
-                  <label>Goals</label>
-                  <div class="chart-bar-track">
+                  <label id="label-goals">Goals</label>
+                  <div class="chart-bar-track" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" aria-labelledby="label-goals">
                     <div class="chart-bar animate-bar" data-value="25" style="--bar-color: #7c3aed">
                       <span class="bar-value">25%</span>
                     </div>
                   </div>
                 </div>
                 <div class="chart-bar-group">
-                  <label>Odds</label>
-                  <div class="chart-bar-track">
+                  <label id="label-odds">Odds</label>
+                  <div class="chart-bar-track" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" aria-labelledby="label-odds">
                     <div class="chart-bar animate-bar" data-value="20" style="--bar-color: #f59e0b">
                       <span class="bar-value">20%</span>
                     </div>
                   </div>
                 </div>
                 <div class="chart-bar-group">
-                  <label>xG</label>
-                  <div class="chart-bar-track">
+                  <label id="label-xg">xG</label>
+                  <div class="chart-bar-track" role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100" aria-labelledby="label-xg">
                     <div class="chart-bar animate-bar" data-value="10" style="--bar-color: #10b981">
                       <span class="bar-value">10%</span>
                     </div>
                   </div>
                 </div>
                 <div class="chart-bar-group">
-                  <label>Injuries</label>
-                  <div class="chart-bar-track">
+                  <label id="label-injuries">Injuries</label>
+                  <div class="chart-bar-track" role="progressbar" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100" aria-labelledby="label-injuries">
                     <div class="chart-bar animate-bar" data-value="5" style="--bar-color: #ef4444">
                       <span class="bar-value">5%</span>
                     </div>
@@ -349,92 +420,104 @@
             </div>
           </div>
 
-          <div class="analytics-card glass-panel">
+          <!-- Performance History -->
+          <div class="analytics-card glass-panel" role="region" aria-label="Performance history">
             <h3>📊 Performance History</h3>
             <div class="performance-stats">
               <div class="perf-row">
                 <span>Total Predictions</span>
-                <span class="perf-value" id="perf-total">0</span>
+                <span class="perf-value" id="perf-total" aria-live="polite">0</span>
               </div>
               <div class="perf-row">
                 <span>Correct</span>
-                <span class="perf-value correct" id="perf-correct">0</span>
+                <span class="perf-value correct" id="perf-correct" aria-live="polite">0</span>
               </div>
               <div class="perf-row">
                 <span>Incorrect</span>
-                <span class="perf-value incorrect" id="perf-incorrect">0</span>
+                <span class="perf-value incorrect" id="perf-incorrect" aria-live="polite">0</span>
               </div>
               <div class="perf-row">
                 <span>Win Rate</span>
-                <span class="perf-value" id="perf-rate">0%</span>
+                <span class="perf-value" id="perf-rate" aria-live="polite">0%</span>
               </div>
               <div class="perf-row">
                 <span>ROI</span>
-                <span class="perf-value" id="perf-roi">0%</span>
+                <span class="perf-value" id="perf-roi" aria-live="polite">0%</span>
               </div>
             </div>
           </div>
 
-          <div class="analytics-card glass-panel">
+          <!-- Stake Suggestions -->
+          <div class="analytics-card glass-panel" role="region" aria-label="Stake suggestions">
             <h3>💡 Stake Suggestions</h3>
-            <div class="stake-suggestions" id="stake-suggestions">
+            <div class="stake-suggestions">
               <div class="stake-row">
-                <span class="stake-label">🟢 Conservative (70%+ conf)</span>
-                <span class="stake-value">1-2 units</span>
+                <span class="stake-label">
+                  <span aria-hidden="true">🟢</span> Conservative (70%+ conf)
+                </span>
+                <span class="stake-value">1–2 units</span>
               </div>
               <div class="stake-row">
-                <span class="stake-label">🟡 Balanced (60-70% conf)</span>
-                <span class="stake-value">0.5-1 units</span>
+                <span class="stake-label">
+                  <span aria-hidden="true">🟡</span> Balanced (60–70% conf)
+                </span>
+                <span class="stake-value">0.5–1 units</span>
               </div>
               <div class="stake-row">
-                <span class="stake-label">🔴 Aggressive (50-60% conf)</span>
-                <span class="stake-value">0.25-0.5 units</span>
+                <span class="stake-label">
+                  <span aria-hidden="true">🔴</span> Aggressive (50–60% conf)
+                </span>
+                <span class="stake-value">0.25–0.5 units</span>
               </div>
             </div>
           </div>
 
-          <div class="analytics-card glass-panel">
+          <!-- Community Insights -->
+          <div class="analytics-card glass-panel" role="region" aria-label="Community insights">
             <h3>🌐 Community Insights</h3>
-            <div class="community-insights" id="community-insights">
-              <div class="insight-item">
-                <span class="insight-icon">🔥</span>
+            <ul class="community-insights" aria-label="Community betting insights">
+              <li class="insight-item">
+                <span class="insight-icon" aria-hidden="true">🔥</span>
                 <span>Most popular: Premier League safe wins</span>
-              </div>
-              <div class="insight-item">
-                <span class="insight-icon">📈</span>
+              </li>
+              <li class="insight-item">
+                <span class="insight-icon" aria-hidden="true">📈</span>
                 <span>BTTS accuracy trending up 5%</span>
-              </div>
-              <div class="insight-item">
-                <span class="insight-icon">⚡</span>
+              </li>
+              <li class="insight-item">
+                <span class="insight-icon" aria-hidden="true">⚡</span>
                 <span>Value bets found: 12 today</span>
-              </div>
-              <div class="insight-item">
-                <span class="insight-icon">🎯</span>
+              </li>
+              <li class="insight-item">
+                <span class="insight-icon" aria-hidden="true">🎯</span>
                 <span>Best league: Bundesliga (72% hit rate)</span>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
+
         </div>
 
-        <!-- Historical Tracking -->
-        <div class="panel glass-panel">
+        <!-- Historical Tracking Table -->
+        <div class="panel glass-panel" role="region" aria-label="Prediction history">
           <div class="panel-header">
             <h3>📜 Prediction History</h3>
-            <button class="btn-small" id="clear-history">Clear History</button>
+            <button class="btn-small" id="clear-history" aria-label="Clear all prediction history">
+              Clear History
+            </button>
           </div>
           <div class="history-table-container">
-            <table class="history-table" id="history-table">
+            <table class="history-table" id="history-table" aria-label="Prediction history table">
               <thead>
                 <tr>
-                  <th>Date</th>
-                  <th>Match</th>
-                  <th>Type</th>
-                  <th>Prediction</th>
-                  <th>Confidence</th>
-                  <th>Result</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Match</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Prediction</th>
+                  <th scope="col">Confidence</th>
+                  <th scope="col">Result</th>
                 </tr>
               </thead>
-              <tbody id="history-tbody">
+              <tbody id="history-tbody" aria-live="polite">
                 <tr class="empty-row">
                   <td colspan="6">No prediction history yet</td>
                 </tr>
@@ -442,19 +525,24 @@
             </table>
           </div>
         </div>
+
       </section>
 
-      <!-- API Health Tab -->
-      <section id="tab-api-health" class="tab-panel">
+      <!-- ==============================
+           TAB 5: API HEALTH
+           ============================== -->
+      <section id="tab-api-health" class="tab-panel" role="tabpanel" aria-label="API Health Dashboard" hidden>
+
         <div class="section-header">
           <h2>🛡️ API Health Dashboard</h2>
           <p>Real-time connectivity monitoring for all services</p>
         </div>
 
-        <div class="health-grid">
+        <div class="health-grid" role="region" aria-label="API service status cards">
+
           <!-- Football Data API -->
-          <div class="health-card glass-panel" id="health-football-data">
-            <div class="health-indicator">
+          <div class="health-card glass-panel" id="health-football-data" role="status" aria-label="Football Data API status">
+            <div class="health-indicator" aria-hidden="true">
               <div class="neon-dot checking" id="dot-football-data">
                 <div class="pulse-ring"></div>
               </div>
@@ -463,18 +551,20 @@
               <h3>Football Data API</h3>
               <p class="health-url">api.football-data.org</p>
               <div class="health-status">
-                <span class="status-text" id="status-football-data">Checking...</span>
+                <span class="status-text checking" id="status-football-data" aria-live="polite">
+                  Checking...
+                </span>
               </div>
               <div class="health-details">
                 <span class="detail-item">Endpoints: Competitions, Matches, Standings</span>
               </div>
             </div>
-            <div class="health-ripple"></div>
+            <div class="health-ripple" aria-hidden="true"></div>
           </div>
 
           <!-- Odds API -->
-          <div class="health-card glass-panel" id="health-odds-api">
-            <div class="health-indicator">
+          <div class="health-card glass-panel" id="health-odds-api" role="status" aria-label="Odds API status">
+            <div class="health-indicator" aria-hidden="true">
               <div class="neon-dot checking" id="dot-odds-api">
                 <div class="pulse-ring"></div>
               </div>
@@ -483,18 +573,20 @@
               <h3>The Odds API</h3>
               <p class="health-url">api.the-odds-api.com</p>
               <div class="health-status">
-                <span class="status-text" id="status-odds-api">Checking...</span>
+                <span class="status-text checking" id="status-odds-api" aria-live="polite">
+                  Checking...
+                </span>
               </div>
               <div class="health-details">
                 <span class="detail-item">Endpoints: Odds, Markets, Sports</span>
               </div>
             </div>
-            <div class="health-ripple"></div>
+            <div class="health-ripple" aria-hidden="true"></div>
           </div>
 
           <!-- Sportmonks API -->
-          <div class="health-card glass-panel" id="health-sportmonks">
-            <div class="health-indicator">
+          <div class="health-card glass-panel" id="health-sportmonks" role="status" aria-label="Sportmonks API status">
+            <div class="health-indicator" aria-hidden="true">
               <div class="neon-dot checking" id="dot-sportmonks">
                 <div class="pulse-ring"></div>
               </div>
@@ -503,38 +595,44 @@
               <h3>Sportmonks API</h3>
               <p class="health-url">api.sportmonks.com</p>
               <div class="health-status">
-                <span class="status-text" id="status-sportmonks">Checking...</span>
+                <span class="status-text checking" id="status-sportmonks" aria-live="polite">
+                  Checking...
+                </span>
               </div>
               <div class="health-details">
                 <span class="detail-item">Endpoints: Fixtures, xG, Predictions</span>
               </div>
             </div>
-            <div class="health-ripple"></div>
+            <div class="health-ripple" aria-hidden="true"></div>
           </div>
+
         </div>
 
-        <!-- Last Check Info -->
+        <!-- Last Check + Re-check -->
         <div class="health-footer">
-          <span id="last-health-check">Last checked: --</span>
-          <button class="btn-primary" id="recheck-health">
-            <span class="btn-glow"></span>
+          <span id="last-health-check" aria-live="polite">Last checked: --</span>
+          <button class="btn-primary" id="recheck-health" aria-label="Re-check all API connections">
+            <span class="btn-glow" aria-hidden="true"></span>
             🔄 Re-check All APIs
           </button>
         </div>
+
       </section>
+
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <p>⚽ BetGenius AI v2.0 — Powered by Football Data, Odds API & Sportmonks</p>
-      <p class="footer-disclaimer">For entertainment purposes only. Gamble responsibly.</p>
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+      <p>⚽ BetGenius AI v2.0 — Powered by Football Data, Odds API &amp; Sportmonks</p>
+      <p class="footer-disclaimer">For entertainment purposes only. Please gamble responsibly.</p>
     </footer>
 
-    <!-- Toast Notifications -->
-    <div class="toast-container" id="toast-container"></div>
-  </div>
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="toast-container" id="toast-container" role="alert" aria-live="assertive" aria-atomic="false"></div>
 
-  <!-- Scripts -->
+  </div><!-- end #app -->
+
+  <!-- SCRIPTS — loaded in dependency order -->
   <script src="/js/particles.js"></script>
   <script src="/js/api.js"></script>
   <script src="/js/confidence.js"></script>
@@ -543,5 +641,6 @@
   <script src="/js/worldcup.js"></script>
   <script src="/js/ui.js"></script>
   <script src="/js/app.js"></script>
+
 </body>
 </html>

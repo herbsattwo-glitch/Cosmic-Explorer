@@ -1,9 +1,13 @@
 const fetch = require('node-fetch');
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Content-Type', 'application/json');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
 
   const { endpoint, include, filters, page, per_page } = req.query;
 
@@ -11,20 +15,12 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'Missing endpoint parameter' });
   }
 
+  // Security: only allow football endpoints
   const allowedPrefixes = [
-    'football/fixtures',
-    'football/leagues',
-    'football/teams',
-    'football/standings',
-    'football/players',
-    'football/topscorers',
-    'football/predictions',
-    'football/odds',
-    'football/venues',
-    'football/rounds',
-    'football/stages',
-    'football/livescores',
-    'football/news'
+    'football/fixtures', 'football/leagues', 'football/teams',
+    'football/standings', 'football/players', 'football/topscorers',
+    'football/predictions', 'football/odds', 'football/venues',
+    'football/rounds', 'football/stages', 'football/livescores'
   ];
 
   const isAllowed = allowedPrefixes.some(p => endpoint.startsWith(p));
@@ -33,16 +29,27 @@ module.exports = async (req, res) => {
   }
 
   try {
-    let url = `https://api.sportmonks.com/v3/${endpoint}?api_token=${process.env.SPORTMONKS_KEY}`;
-    if (include) url += `&include=${include}`;
-    if (filters) url += `&filters=${filters}`;
-    if (page) url += `&page=${page}`;
-    if (per_page) url += `&per_page=${per_page}`;
+    const params = new URLSearchParams();
+    params.append('api_token', process.env.SPORTMONKS_KEY);
+    if (include) params.append('include', include);
+    if (filters) params.append('filters', filters);
+    if (page) params.append('page', page);
+    if (per_page) params.append('per_page', per_page);
 
-    const response = await fetch(url, { timeout: 15000 });
+    const url = `https://api.sportmonks.com/v3/${endpoint}?${params.toString()}`;
+
+    console.log('[Sportmonks] Fetching:', endpoint);
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+
+    const response = await fetch(url, { signal: controller.signal });
+
+    clearTimeout(timeout);
 
     if (!response.ok) {
       const errorText = await response.text();
+      console.error('[Sportmonks] Error:', response.status, errorText);
       return res.status(response.status).json({
         error: `Sportmonks API error: ${response.status}`,
         details: errorText
@@ -50,8 +57,9 @@ module.exports = async (req, res) => {
     }
 
     const data = await response.json();
-    res.status(200).json(data);
+    return res.status(200).json(data);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error('[Sportmonks] Exception:', error.message);
+    return res.status(500).json({ error: error.message });
   }
-};
+}

@@ -1,9 +1,13 @@
 const fetch = require('node-fetch');
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Content-Type', 'application/json');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
 
   const results = {
     timestamp: new Date().toISOString(),
@@ -12,14 +16,19 @@ module.exports = async (req, res) => {
 
   // Check Football Data API
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+
     const fdResponse = await fetch('https://api.football-data.org/v4/competitions', {
       headers: { 'X-Auth-Token': process.env.FOOTBALL_DATA_KEY },
-      timeout: 8000
+      signal: controller.signal
     });
+
+    clearTimeout(timeout);
+
     results.services.footballData = {
       status: fdResponse.ok ? 'online' : 'error',
       statusCode: fdResponse.status,
-      latency: 0,
       name: 'Football Data API'
     };
   } catch (e) {
@@ -32,10 +41,16 @@ module.exports = async (req, res) => {
 
   // Check Odds API
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+
     const oddsResponse = await fetch(
       `https://api.the-odds-api.com/v4/sports?apiKey=${process.env.ODDS_API_KEY}`,
-      { timeout: 8000 }
+      { signal: controller.signal }
     );
+
+    clearTimeout(timeout);
+
     results.services.oddsApi = {
       status: oddsResponse.ok ? 'online' : 'error',
       statusCode: oddsResponse.status,
@@ -51,10 +66,16 @@ module.exports = async (req, res) => {
 
   // Check Sportmonks API
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+
     const smResponse = await fetch(
       `https://api.sportmonks.com/v3/football/leagues?api_token=${process.env.SPORTMONKS_KEY}`,
-      { timeout: 8000 }
+      { signal: controller.signal }
     );
+
+    clearTimeout(timeout);
+
     results.services.sportmonks = {
       status: smResponse.ok ? 'online' : 'error',
       statusCode: smResponse.status,
@@ -68,5 +89,5 @@ module.exports = async (req, res) => {
     };
   }
 
-  res.status(200).json(results);
-};
+  return res.status(200).json(results);
+}
