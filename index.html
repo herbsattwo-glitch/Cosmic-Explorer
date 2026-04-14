@@ -3,56 +3,213 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SafeZone | Football Predictions</title>
+    <title>🌌 Cosmic Explorer</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div id="universe">
+        <!-- Parallax Star Layers -->
+        <div class="star-layer" id="stars-back"></div>
+        <div class="star-layer" id="stars-mid"></div>
+        <div class="star-layer" id="stars-front"></div>
 
-    <div class="container">
-        <header>
-            <div class="logo">SAFE<span>ZONE</span></div>
-            <p class="tagline">Algorithmic Edge & Live Odds API</p>
-            
-            <button id="wc-toggle" class="glass-btn wc-btn">🏆 World Cup Mode</button>
-        </header>
+        <!-- Nebula Clouds -->
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+        <div class="nebula nebula-3"></div>
 
-        <main>
-            <section class="controls">
-                <h2>Select Your Strategy</h2>
-                <div class="btn-group">
-                    <button class="strat-btn" onclick="app.generateTicket('safe')">🛡️ Safe Wins</button>
-                    <button class="strat-btn" onclick="app.stratify('btts')">⚽ BTTS</button>
-                    <button class="strat-btn" onclick="app.generateTicket('draws')">🤝 Value Draws</button>
-                    <button class="strat-btn" onclick="app.generateTicket('mixed')">🎲 Mixed Bag</button>
-                </div>
-            </section>
+        <!-- Warp Tunnel -->
+        <div id="warp-tunnel">
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+            <div class="warp-ring"></div>
+        </div>
 
-            <section id="ticket-container" class="ticket-container">
-                <div class="empty-state">
-                    <p>Select a strategy to generate your live ticket.</p>
-                </div>
-            </section>
-        </main>
+        <!-- Solar System Container -->
+        <div id="solar-system">
+            <!-- Sun -->
+            <div class="celestial-body" id="sun" data-planet="sun">
+                <div class="sun-corona"></div>
+                <div class="sun-corona corona-2"></div>
+                <div class="sun-surface"></div>
+                <div class="planet-label">☀️ Sun</div>
+            </div>
 
-        <aside class="sidebar">
-            <div class="confidence-meter">
-                <canvas id="confidenceChart"></canvas>
-                <div class="meter-text">
-                    <span id="confidence-pct">0%</span>
-                    <p>SafeZone Confidence</p>
+            <!-- Orbit Paths -->
+            <div class="orbit" style="--orbit-size: 160px;"></div>
+            <div class="orbit" style="--orbit-size: 220px;"></div>
+            <div class="orbit" style="--orbit-size: 300px;"></div>
+            <div class="orbit" style="--orbit-size: 380px;"></div>
+            <div class="orbit" style="--orbit-size: 500px;"></div>
+            <div class="orbit" style="--orbit-size: 620px;"></div>
+            <div class="orbit" style="--orbit-size: 740px;"></div>
+            <div class="orbit" style="--orbit-size: 850px;"></div>
+
+            <!-- Mercury -->
+            <div class="orbit-container" style="--orbit-radius: 80px; --orbit-speed: 8s;">
+                <div class="celestial-body planet" id="mercury" data-planet="mercury">
+                    <div class="planet-sphere mercury-sphere"></div>
+                    <div class="planet-label">Mercury</div>
                 </div>
             </div>
-            
-            <div class="stats-card">
-                <h3>Ticket Overview</h3>
-                <p>Total Odds: <span id="total-odds">1.00</span></p>
-                <p>Matches: <span id="match-count">0</span></p>
-                <button class="export-btn" onclick="app.exportTicket()">📥 Export Slip</button>
+
+            <!-- Venus -->
+            <div class="orbit-container" style="--orbit-radius: 110px; --orbit-speed: 12s;">
+                <div class="celestial-body planet" id="venus" data-planet="venus">
+                    <div class="planet-sphere venus-sphere"></div>
+                    <div class="planet-label">Venus</div>
+                </div>
             </div>
-        </aside>
+
+            <!-- Earth -->
+            <div class="orbit-container" style="--orbit-radius: 150px; --orbit-speed: 18s;">
+                <div class="celestial-body planet" id="earth" data-planet="earth">
+                    <div class="planet-sphere earth-sphere"></div>
+                    <div class="moon-orbit">
+                        <div class="moon"></div>
+                    </div>
+                    <div class="planet-label">Earth</div>
+                </div>
+            </div>
+
+            <!-- Mars -->
+            <div class="orbit-container" style="--orbit-radius: 190px; --orbit-speed: 24s;">
+                <div class="celestial-body planet" id="mars" data-planet="mars">
+                    <div class="planet-sphere mars-sphere"></div>
+                    <div class="planet-label">Mars</div>
+                </div>
+            </div>
+
+            <!-- Jupiter -->
+            <div class="orbit-container" style="--orbit-radius: 250px; --orbit-speed: 35s;">
+                <div class="celestial-body planet" id="jupiter" data-planet="jupiter">
+                    <div class="planet-sphere jupiter-sphere"></div>
+                    <div class="planet-label">Jupiter</div>
+                </div>
+            </div>
+
+            <!-- Saturn -->
+            <div class="orbit-container" style="--orbit-radius: 310px; --orbit-speed: 45s;">
+                <div class="celestial-body planet" id="saturn" data-planet="saturn">
+                    <div class="planet-sphere saturn-sphere"></div>
+                    <div class="saturn-ring"></div>
+                    <div class="planet-label">Saturn</div>
+                </div>
+            </div>
+
+            <!-- Uranus -->
+            <div class="orbit-container" style="--orbit-radius: 370px; --orbit-speed: 55s;">
+                <div class="celestial-body planet" id="uranus" data-planet="uranus">
+                    <div class="planet-sphere uranus-sphere"></div>
+                    <div class="planet-label">Uranus</div>
+                </div>
+            </div>
+
+            <!-- Neptune -->
+            <div class="orbit-container" style="--orbit-radius: 425px; --orbit-speed: 65s;">
+                <div class="celestial-body planet" id="neptune" data-planet="neptune">
+                    <div class="planet-sphere neptune-sphere"></div>
+                    <div class="planet-label">Neptune</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div id="info-panel" class="hidden">
+            <div class="info-hologram">
+                <div class="hologram-scanline"></div>
+                <button id="close-info" class="close-btn">✕</button>
+                <div class="info-header">
+                    <div class="info-icon" id="info-icon"></div>
+                    <h1 id="info-title"></h1>
+                    <div class="info-subtitle" id="info-subtitle"></div>
+                </div>
+                <div class="info-grid">
+                    <div class="info-stat">
+                        <span class="stat-label">Diameter</span>
+                        <span class="stat-value" id="stat-diameter"></span>
+                    </div>
+                    <div class="info-stat">
+                        <span class="stat-label">Distance from Sun</span>
+                        <span class="stat-value" id="stat-distance"></span>
+                    </div>
+                    <div class="info-stat">
+                        <span class="stat-label">Day Length</span>
+                        <span class="stat-value" id="stat-day"></span>
+                    </div>
+                    <div class="info-stat">
+                        <span class="stat-label">Year Length</span>
+                        <span class="stat-value" id="stat-year"></span>
+                    </div>
+                    <div class="info-stat">
+                        <span class="stat-label">Moons</span>
+                        <span class="stat-value" id="stat-moons"></span>
+                    </div>
+                    <div class="info-stat">
+                        <span class="stat-label">Temperature</span>
+                        <span class="stat-value" id="stat-temp"></span>
+                    </div>
+                </div>
+                <div class="info-description" id="info-description"></div>
+                <div class="info-fun-fact">
+                    <span class="fact-label">🌟 Cosmic Fact</span>
+                    <p id="info-fact"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Black Hole Easter Egg -->
+        <div id="black-hole" class="hidden">
+            <div class="black-hole-singularity"></div>
+            <div class="accretion-disk"></div>
+            <div class="accretion-disk disk-2"></div>
+            <div class="event-horizon"></div>
+        </div>
+
+        <!-- Secret Input -->
+        <input type="text" id="secret-input" autocomplete="off">
+
+        <!-- Navigation HUD -->
+        <div id="hud">
+            <div class="hud-title">🌌 COSMIC EXPLORER</div>
+            <div class="hud-instruction">Click any planet to explore • Move mouse to shift galaxy</div>
+            <div class="hud-nav" id="planet-nav">
+                <button class="nav-btn" data-target="sun">☀️</button>
+                <button class="nav-btn" data-target="mercury">☿</button>
+                <button class="nav-btn" data-target="venus">♀</button>
+                <button class="nav-btn" data-target="earth">🌍</button>
+                <button class="nav-btn" data-target="mars">♂</button>
+                <button class="nav-btn" data-target="jupiter">♃</button>
+                <button class="nav-btn" data-target="saturn">♄</button>
+                <button class="nav-btn" data-target="uranus">⛢</button>
+                <button class="nav-btn" data-target="neptune">♆</button>
+            </div>
+        </div>
+
+        <!-- Zoom Controls -->
+        <div id="zoom-controls">
+            <button id="zoom-in" class="zoom-btn">+</button>
+            <div id="zoom-level">1.0x</div>
+            <button id="zoom-out" class="zoom-btn">−</button>
+            <button id="zoom-reset" class="zoom-btn">⟲</button>
+        </div>
+
+        <!-- Shooting Stars Container -->
+        <div id="shooting-stars"></div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
